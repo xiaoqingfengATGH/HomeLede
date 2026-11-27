@@ -324,15 +324,16 @@ menu "Target Images"
 		int "Kernel partition size (in MiB)"
 		depends on USES_BOOT_PART
 		default 8 if TARGET_apm821xx_sata
-		default 128 if TARGET_armsr || TARGET_silicon
+		default 128 if TARGET_armsr || TARGET_silicon || TARGET_phytium_armv8
 		default 64 if TARGET_bcm27xx || TARGET_x86 || TARGET_loongarch64
+		default 32 if TARGET_mvebu_cortexa53 || TARGET_mvebu_cortexa72
 		default 32 if TARGET_rockchip || TARGET_amlogic_meson8b
 		default 16
 
 	config TARGET_ROOTFS_PARTSIZE
 		int "Root filesystem partition size (in MiB)"
 		depends on USES_ROOTFS_PART || TARGET_ROOTFS_EXT4FS
-		default 448 if TARGET_mediatek || TARGET_x86 || TARGET_loongarch64 || (TARGET_armsr_armv8 && LINUX_6_18)
+		default 448 if TARGET_bcm27xx || TARGET_mediatek || TARGET_x86 || TARGET_loongarch64 || (TARGET_armsr_armv8 && LINUX_6_18)
 		default 160
 		help
 		  Select the root filesystem partition size.
